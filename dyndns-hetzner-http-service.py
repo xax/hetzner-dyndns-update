@@ -26,8 +26,8 @@ from urllib.request import Request, urlopen
 
 # SPDX-FileCopyrightText: Copyright (C) Oct 2026 XA. All rights reserved.
 # SPDX-License-Identifier: EUPL-1.2
-__version__ = "3.6.2"
-__copyright__ = "Copyright (C) by XA, X 2026. All rights reserved. Licensed under EUPL-1.2."
+__version__ = "3.7.0"
+__copyright__ = "Copyright (C) by XA, X-XI 2026. All rights reserved. Licensed under EUPL-1.2."
 
 log = logging.getLogger(__name__)
 
@@ -210,7 +210,7 @@ def touch_url(url: str, ipState: IPState):
     if (url.find("{ip}") >= 0 or url.find("{ipv4}") >= 0) and (ip := ipState.ip_v4) is not None:
         url = url.replace("{ip}", ip).replace("{ipv4}", ip)
     if url.find("{ipv6}") >= 0 and (ip := ipState.ip_v6) is not None:
-        url.replace("{ipv6}", ip)
+        url = url.replace("{ipv6}", ip)
     log.info(f'➡️ Pinging url: "{unquote_plus(url)}"')
     try:
         with urlopen(url, timeout=8) as res:
